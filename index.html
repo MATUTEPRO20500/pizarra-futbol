@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizarra Fútbol IA</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #121212; color: white; text-align: center; margin: 0; padding: 20px; }
+    .marcador-box { background: #1e1e1e; padding: 20px; border-radius: 12px; max-width: 600px; margin: 0 auto 20px; border: 1px solid #333; }
+    .goles { font-size: 2.5em; font-weight: bold; color: #00e676; margin: 10px 0; }
+    .cancha { background: #2e7d32; border: 3px solid white; border-radius: 8px; max-width: 600px; margin: 0 auto 20px; padding: 20px; display: flex; justify-content: space-around; text-align: left; }
+    .equipo { width: 45%; }
+    .equipo h3 { border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 5px; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 4px 0; font-size: 0.95em; }
+    .ia-box { background: #1a237e; padding: 15px; border-radius: 10px; max-width: 600px; margin: 0 auto; text-align: left; }
+  </style>
+</head>
+<body>
+  <div class="marcador-box">
+    <h2 id="partido">Cargando partido...</h2>
+    <div class="goles" id="marcador">-</div>
+    <small id="estado"></small>
+  </div>
+
+  <div class="cancha">
+    <div class="equipo">
+      <h3>Local</h3>
+      <ul id="local"></ul>
+    </div>
+    <div class="equipo">
+      <h3>Visitante</h3>
+      <ul id="visitante"></ul>
+    </div>
+  </div>
+
+  <div class="ia-box">
+    <strong>Análisis de la IA:</strong>
+    <p id="analisis">Cargando análisis...</p>
+  </div>
+
+  <script>
+    fetch('datos.json?v=' + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('partido').innerText = data.partido;
+        document.getElementById('marcador').innerText = data.marcador;
+        document.getElementById('estado').innerText = data.estado;
+        document.getElementById('analisis').innerText = data.analisis_ia;
+        document.getElementById('local').innerHTML = data.local.map(j => `<li>⚽ ${j}</li>`).join('');
+        document.getElementById('visitante').innerHTML = data.visitante.map(j => `<li>⚽ ${j}</li>`).join('');
+      });
+  </script>
+</body>
+</html>
