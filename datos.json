@@ -1,8 +1,12 @@
 {
-  "partido": "Esperando próximo partido...",
-  "marcador": "0 - 0",
-  "estado": "Programado",
-  "local": [],
-  "visitante": [],
-  "analisis_ia": "Todavía no hay datos cargados."
+  "partido": "Sin partidos destacados hoy",
+  "marcador": "- : -",
+  "estado": "Error buscando datos: <urlopen error [Errno -2] Name or service not known>",
+  "local": [
+    "Alineación aún no confirmada"
+  ],
+  "visitante": [
+    "Alineación aún no confirmada"
+  ],
+  "analisis_ia": "Esperando actualización de la IA."
 }
